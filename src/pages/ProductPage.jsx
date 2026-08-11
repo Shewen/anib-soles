@@ -39,9 +39,9 @@ if (!product) {
 }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-20 overflow-hidden">
 
-      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 min-w-0">
 
         {/* Left */}
 
@@ -50,10 +50,10 @@ if (!product) {
           <img
   src={selectedImage}
   alt={product.name}
-  className="w-full h-[380px] sm:h-[500px] lg:h-[600px] object-cover rounded-3xl shadow-xl"
+  className="w-full max-w-full h-[360px] sm:h-[500px] lg:h-[600px] object-cover rounded-2xl sm:rounded-3xl shadow-xl"
 />
 
-          <div className="flex gap-3 sm:gap-4 mt-6 overflow-x-auto pb-2">
+          <div className="flex gap-3 sm:gap-4 mt-5 sm:mt-6 overflow-x-auto pb-2 max-w-full">
 
             {product.images.map((image, index) => (
               <img
@@ -77,7 +77,7 @@ if (!product) {
     {product.badge}
   </span>
 
-  <h1 className="text-4xl sm:text-5xl font-bold mt-6">
+  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mt-5 sm:mt-6 break-words">
     {product.name}
   </h1>
 
