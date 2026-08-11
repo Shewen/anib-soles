@@ -1,63 +1,108 @@
-import { Link } from "react-router-dom";
 import {
   FaInstagram,
   FaFacebookF,
-  FaTiktok,
   FaWhatsapp,
+  FaArrowRight,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
     <footer className="bg-[#0F172A] text-white">
 
-      {/* Main Footer */}
+      {/* NEWSLETTER */}
+
+      <div className="border-b border-slate-700">
+        <div className="max-w-7xl mx-auto px-6 py-16">
+
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+
+            <div>
+              <p className="uppercase tracking-[5px] text-[#D2B48C] text-sm font-semibold">
+                Stay Connected
+              </p>
+
+              <h2 className="text-3xl sm:text-4xl font-bold mt-3">
+                Stay in the style loop.
+              </h2>
+
+              <p className="text-slate-400 mt-4 max-w-xl leading-7">
+                Be the first to discover new arrivals, exclusive collections
+                and special offers from Anib Soles.
+              </p>
+            </div>
+
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex flex-col sm:flex-row gap-3"
+            >
+              <input
+                type="email"
+                placeholder="Enter your email address"
+                className="flex-1 px-5 py-4 rounded-xl bg-white text-[#0F172A] outline-none border-2 border-transparent focus:border-[#D2B48C]"
+              />
+
+              <button
+                type="submit"
+                className="flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-[#D2B48C] text-[#0F172A] font-semibold hover:bg-[#C19A6B] transition"
+              >
+                Subscribe
+                <FaArrowRight />
+              </button>
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      {/* MAIN FOOTER */}
 
       <div className="max-w-7xl mx-auto px-6 py-16">
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
 
-          {/* Brand */}
+          {/* BRAND */}
 
           <div>
 
-            <h2 className="text-3xl font-black tracking-wide">
+            <Link
+              to="/"
+              className="text-3xl font-black tracking-tight"
+            >
               ANIB <span className="text-[#D2B48C]">SOLES</span>
-            </h2>
+            </Link>
 
-            <p className="mt-5 text-slate-400 leading-7 max-w-sm">
-              Premium handmade shoes and luxury leather bags
-              crafted for people who appreciate quality,
-              confidence and timeless elegance.
+            <p className="text-slate-400 mt-5 leading-7 max-w-sm">
+              Premium handcrafted shoes and luxury leather bags created
+              for style, comfort and confidence.
             </p>
 
-            {/* Socials */}
+            {/* SOCIALS */}
 
             <div className="flex gap-3 mt-7">
 
               <a
                 href="#"
-                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] transition"
+                aria-label="Instagram"
+                className="w-11 h-11 rounded-full border border-slate-600 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] hover:border-[#D2B48C] transition"
               >
                 <FaInstagram />
               </a>
 
               <a
                 href="#"
-                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] transition"
+                aria-label="Facebook"
+                className="w-11 h-11 rounded-full border border-slate-600 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] hover:border-[#D2B48C] transition"
               >
                 <FaFacebookF />
               </a>
 
               <a
                 href="#"
-                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] transition"
-              >
-                <FaTiktok />
-              </a>
-
-              <a
-                href="#"
-                className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] transition"
+                aria-label="WhatsApp"
+                className="w-11 h-11 rounded-full border border-slate-600 flex items-center justify-center hover:bg-[#D2B48C] hover:text-[#0F172A] hover:border-[#D2B48C] transition"
               >
                 <FaWhatsapp />
               </a>
@@ -67,15 +112,15 @@ export default function Footer() {
           </div>
 
 
-          {/* Quick Links */}
+          {/* QUICK LINKS */}
 
           <div>
 
-            <h3 className="text-lg font-bold mb-6">
+            <h3 className="font-bold text-lg">
               Quick Links
             </h3>
 
-            <ul className="space-y-4 text-slate-400">
+            <ul className="mt-6 space-y-4 text-slate-400">
 
               <li>
                 <Link
@@ -96,21 +141,21 @@ export default function Footer() {
               </li>
 
               <li>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="hover:text-[#D2B48C] transition"
                 >
                   About Us
-                </a>
+                </Link>
               </li>
 
               <li>
-                <a
-                  href="#contact"
+                <Link
+                  to="/contact"
                   className="hover:text-[#D2B48C] transition"
                 >
                   Contact Us
-                </a>
+                </Link>
               </li>
 
             </ul>
@@ -118,15 +163,15 @@ export default function Footer() {
           </div>
 
 
-          {/* Categories */}
+          {/* SHOP */}
 
           <div>
 
-            <h3 className="text-lg font-bold mb-6">
-              Categories
+            <h3 className="font-bold text-lg">
+              Shop
             </h3>
 
-            <ul className="space-y-4 text-slate-400">
+            <ul className="mt-6 space-y-4 text-slate-400">
 
               <li>
                 <Link
@@ -169,72 +214,44 @@ export default function Footer() {
           </div>
 
 
-          {/* Contact */}
+          {/* CUSTOMER CARE */}
 
           <div>
 
-            <h3 className="text-lg font-bold mb-6">
-              Contact
+            <h3 className="font-bold text-lg">
+              Customer Care
             </h3>
 
-            <div className="space-y-4 text-slate-400">
+            <ul className="mt-6 space-y-4 text-slate-400">
 
-              <p>
-                📍 Ibadan, Nigeria
-              </p>
+              <li>
+                <Link
+                  to="/contact"
+                  className="hover:text-[#D2B48C] transition"
+                >
+                  Contact Support
+                </Link>
+              </li>
 
-              <p>
-                📞 +234 800 000 0000
-              </p>
+              <li>
+                <span>
+                  Fast Nationwide Delivery
+                </span>
+              </li>
 
-              <p>
-                ✉️ hello@anibsoles.com
-              </p>
+              <li>
+                <span>
+                  Secure Payment
+                </span>
+              </li>
 
-              <p>
-                🕒 Mon – Sat: 9AM – 6PM
-              </p>
+              <li>
+                <span>
+                  Premium Quality Guarantee
+                </span>
+              </li>
 
-            </div>
-
-          </div>
-
-        </div>
-
-
-        {/* Newsletter */}
-
-        <div className="mt-16 pt-10 border-t border-white/10">
-
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-
-            <div>
-
-              <h3 className="text-2xl font-bold">
-                Stay in the loop
-              </h3>
-
-              <p className="text-slate-400 mt-2">
-                Get updates about new collections and exclusive offers.
-              </p>
-
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3">
-
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-5 py-4 rounded-xl bg-white text-[#0F172A] outline-none"
-              />
-
-              <button
-                className="px-7 py-4 rounded-xl bg-[#D2B48C] text-[#0F172A] font-semibold hover:bg-[#C19A6B] transition"
-              >
-                Subscribe
-              </button>
-
-            </div>
+            </ul>
 
           </div>
 
@@ -243,19 +260,23 @@ export default function Footer() {
       </div>
 
 
-      {/* Copyright */}
+      {/* BOTTOM BAR */}
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-slate-700">
 
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-slate-500">
+        <div className="max-w-7xl mx-auto px-6 py-6">
 
-          <p>
-            © {new Date().getFullYear()} Anib Soles. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
 
-          <p>
-            Crafted with precision & passion.
-          </p>
+            <p className="text-center sm:text-left">
+              © {new Date().getFullYear()} Anib Soles. All rights reserved.
+            </p>
+
+            <p>
+              Crafted with care in Nigeria 🇳🇬
+            </p>
+
+          </div>
 
         </div>
 
