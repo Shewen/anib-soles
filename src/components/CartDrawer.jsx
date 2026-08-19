@@ -75,10 +75,10 @@ export default function CartDrawer() {
                 className="flex gap-4 border-b pb-5"
               >
                 <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover flex-shrink-0"
-                />
+  src={item.images?.[0]}
+  alt={item.name}
+  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover flex-shrink-0"
+/>
 
                 <div className="flex-1">
 
@@ -105,11 +105,17 @@ export default function CartDrawer() {
                   <div className="flex items-center gap-3 mt-3">
 
                     <button
-                      onClick={() => decreaseQuantity(item.id)}
-                      className="border rounded-lg p-2"
-                    >
-                      <FiMinus />
-                    </button>
+  onClick={() =>
+    decreaseQuantity(
+      item.id,
+      item.selectedColor,
+      item.selectedSize
+    )
+  }
+  className="border rounded-lg p-2"
+>
+  <FiMinus />
+</button>
 
                     <span className="font-bold">
                       {item.quantity}

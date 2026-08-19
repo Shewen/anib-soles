@@ -89,6 +89,8 @@ const products = [
     description:
     "A handcrafted premium leather loafer designed for elegance, "
   },
+
+ 
 ];
 
 export default products;

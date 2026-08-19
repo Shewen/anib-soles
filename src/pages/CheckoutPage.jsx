@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-
+import { supabase } from "../services/supabase";
 export default function CheckoutPage() {
   const { cartItems,clearCart, } = useCart();
   const navigate = useNavigate();
@@ -33,23 +33,59 @@ const [paymentMethod, setPaymentMethod] = useState("card");
     });
   };
 
-  const handleSubmit = (e) => {
+ const handleSubmit = async (e) => {
   e.preventDefault();
 
-  const order = {
-    customer: formData,
-    paymentMethod,
-    items: cartItems,
-    total,
-    orderNumber: `ANB-${Math.floor(
-      100000 + Math.random() * 900000
-    )}`,
-  };
+  const orderNumber = `ANB-${Math.floor(
+  100000 + Math.random() * 900000
+)}`;
 
+const order = {
+  customer: formData,
+  paymentMethod,
+  items: cartItems,
+  total,
+  orderNumber,
+};
+  // Save for the order success page
   localStorage.setItem(
     "anib-last-order",
     JSON.stringify(order)
   );
+
+  // Save to Supabase
+  const { error } = await supabase
+  .from("Orders")
+  .insert([
+    {
+      order_number: orderNumber,
+      customer_name: `${formData.firstName} ${formData.lastName}`,
+      customer_email: formData.email,
+      customer_phone: formData.phone,
+      delivery_address: `${formData.address}, ${formData.city}, ${formData.state}`,
+      item: cartItems,
+      total_amount: total,
+      status: "Pending",
+      payment_status: "Pending",
+    },
+  ]);
+
+  if (error) {
+    if (error) {
+  console.log("SUPABASE ORDER ERROR");
+  console.log("Code:", error.code);
+  console.log("Message:", error.message);
+  console.log("Details:", error.details);
+  console.log("Hint:", error.hint);
+
+  alert(error.message || "Unable to place order.");
+  return;
+}
+    alert("Unable to place order. Please try again.");
+    return;
+  }
+
+  console.log("Order saved successfully");
 
   clearCart();
 
@@ -273,78 +309,127 @@ const [paymentMethod, setPaymentMethod] = useState("card");
 
           {/* ORDER SUMMARY */}
 
-          <div className="bg-white rounded-3xl p-8 shadow-lg h-fit">
+          {/* ORDER SUMMARY */}
 
-            <h2 className="text-2xl font-bold mb-8">
-              Order Summary
-            </h2>
+<div className="bg-white rounded-3xl p-8 shadow-lg h-fit">
 
-            <div className="space-y-5">
+  <h2 className="text-2xl font-bold mb-8">
+    Order Summary
+  </h2>
 
-              {cartItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex gap-4"
-                >
+  <div className="space-y-6">
 
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-20 h-20 object-cover rounded-xl"
-                  />
+    {cartItems.map((item) => {
+console.log("CHECKOUT CART ITEM:", item);
+      const productImage =
+  item.images?.[0] || item.image || "";
 
-                  <div className="flex-1">
+      return (
+        <div
+          key={`${item.id}-${item.size || "no-size"}-${item.color || "no-color"}`}
+          className="flex gap-4"
+        >
 
-                    <h3 className="font-semibold">
-                      {item.name}
-                    </h3>
+          {/* Product Image */}
 
-                    <p className="text-sm text-gray-500">
-                      Qty: {item.quantity}
-                    </p>
-
-                    <p className="font-semibold mt-1">
-                      ₦
-                      {(
-                        item.price * item.quantity
-                      ).toLocaleString()}
-                    </p>
-
-                  </div>
-
-                </div>
-              ))}
-
+          {productImage ? (
+            <img
+              src={productImage}
+              alt={item.name}
+              className="w-20 h-20 object-cover rounded-xl"
+            />
+          ) : (
+            <div className="w-20 h-20 bg-gray-100 rounded-xl flex items-center justify-center text-xs text-gray-400">
+              No image
             </div>
+          )}
 
-            <div className="border-t mt-8 pt-6 space-y-4">
+          {/* Product Information */}
 
-              <div className="flex justify-between">
-                <span>Subtotal</span>
-                <span>
-                  ₦{subtotal.toLocaleString()}
-                </span>
-              </div>
+          <div className="flex-1">
 
-              <div className="flex justify-between">
-                <span>Delivery</span>
-                <span>
-                  {deliveryFee === 0
-                    ? "FREE"
-                    : `₦${deliveryFee.toLocaleString()}`}
-                </span>
-              </div>
+            <h3 className="font-semibold">
+              {item.name}
+            </h3>
 
-              <div className="border-t pt-4 flex justify-between text-xl font-bold">
-                <span>Total</span>
-                <span>
-                  ₦{total.toLocaleString()}
-                </span>
-              </div>
+            {/* Size */}
 
-            </div>
+            {item.selectedSize && (
+  <p className="text-sm text-gray-500 mt-1">
+    Size:{" "}
+    <span className="text-gray-800 font-medium">
+      {item.selectedSize}
+    </span>
+  </p>
+)}
+
+            {/* Color */}
+
+            {item.selectedColor && (
+  <p className="text-sm text-gray-500">
+    Color:{" "}
+    <span className="text-gray-800 font-medium">
+      {item.selectedColor}
+    </span>
+  </p>
+)}
+
+            {/* Quantity */}
+
+            <p className="text-sm text-gray-500">
+              Qty: {item.quantity}
+            </p>
+
+            {/* Price */}
+
+            <p className="font-semibold mt-1">
+              ₦
+              {(
+                item.price * item.quantity
+              ).toLocaleString()}
+            </p>
 
           </div>
+
+        </div>
+      );
+    })}
+
+  </div>
+
+  <div className="border-t mt-8 pt-6 space-y-4">
+
+    <div className="flex justify-between">
+      <span>Subtotal</span>
+
+      <span>
+        ₦{subtotal.toLocaleString()}
+      </span>
+    </div>
+
+    <div className="flex justify-between">
+      <span>Delivery</span>
+
+      <span>
+        {deliveryFee === 0
+          ? "FREE"
+          : `₦${deliveryFee.toLocaleString()}`}
+      </span>
+    </div>
+
+    <div className="border-t pt-4 flex justify-between text-xl font-bold">
+
+      <span>Total</span>
+
+      <span>
+        ₦{total.toLocaleString()}
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
 
         </div>
 
